@@ -29,7 +29,7 @@ set(PICO_BOARD pico_w CACHE STRING "Board type")
 include(pico_sdk_import.cmake)
 
 set(FREERTOS_KERNEL_PATH ${CMAKE_CURRENT_LIST_DIR}/lib/freertos)
-include(${FREERTOS_KERNEL_PATH}/portableThirdParty/GCC/RP2040/FreeRTOS_Kernel_import.cmake)
+include(${FREERTOS_KERNEL_PATH}/portable/ThirdParty/GCC/RP2040/FreeRTOS_Kernel_import.cmake)
 
 project(blink C CXX ASM)
 
@@ -47,10 +47,6 @@ add_executable(blink
 
 # pull in common dependencies
 target_link_libraries(blink pico_stdlib)
-
-if (PICO_CYW43_SUPPORTED)
-    target_link_libraries(blink pico_cyw43_arch_none)
-endif()
 
 # create map/bin/hex file etc.
 pico_add_extra_outputs(blink)
