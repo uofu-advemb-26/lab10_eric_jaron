@@ -28,10 +28,16 @@ set(PICO_BOARD pico_w CACHE STRING "Board type")
 # Pull in Raspberry Pi Pico SDK (must be before project)
 include(pico_sdk_import.cmake)
 
+set(FREERTOS_KERNEL_PATH ${CMAKE_CURRENT_LIST_DIR}/lib/freertos)
+include(${FREERTOS_KERNEL_PATH}/portableThirdParty/GCC/RP2040/FreeRTOS_Kernel_import.cmake)
+
 project(blink C CXX ASM)
 
 # Initialise the Raspberry Pi Pico SDK
 pico_sdk_init()
+
+add_compile_definitions(configNUMBER_OF_CORES=1)
+include_directories(${CMAKE_CURRENT_LIST_DIR}/include)
 
 # Add executable. Default name is the project name, version 0.1
 
@@ -50,3 +56,7 @@ endif()
 pico_add_extra_outputs(blink)
 
 # add url via pico_set_program_url
+add_executable(blinkthread blinkthread.c)
+target_link_libraries(blinkthread pico_stdlib FreeRTOS-Kernel-Heap4)
+pico_add_extra_outputs(blinkthread)
+
