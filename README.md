@@ -13,3 +13,13 @@ gpio\_interrupt:
  10 kHz: 20.3mA 
 100 kHz:
   1 MHz: 
+
+
+sleep demo: 
+()
+
+dormant demo: 
+(
+  unlike sleep, dormant turns off all clocks. 
+  It should have the lowest power draw
+)

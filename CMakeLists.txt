@@ -80,3 +80,7 @@ pico_add_extra_outputs(hello_sleep_alarm)
 
 target_link_libraries(hello_sleep_alarm pico_stdlib hardware_sleep)
 
+add_executable(hello_dormant_gpio hello_dormant_gpio.c)
+target_link_libraries(hello_dormant_gpio pico_stdlib hardware_sleep)
+pico_add_extra_outputs(hello_dormant_gpio)
+
