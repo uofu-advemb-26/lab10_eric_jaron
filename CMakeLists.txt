@@ -31,6 +31,19 @@ include(pico_sdk_import.cmake)
 set(FREERTOS_KERNEL_PATH ${CMAKE_CURRENT_LIST_DIR}/lib/freertos)
 include(${FREERTOS_KERNEL_PATH}/portable/ThirdParty/GCC/RP2040/FreeRTOS_Kernel_import.cmake)
 
+
+
+
+
+# Pull in pico-extras
+set(PICO_EXTRAS_PATH ${CMAKE_CURRENT_LIST_DIR}/lib/pico-extras)
+include(${PICO_EXTRAS_PATH}/external/pico_extras_import.cmake)
+
+
+
+	
+
+
 project(blink C CXX ASM)
 
 # Initialise the Raspberry Pi Pico SDK
@@ -60,18 +73,10 @@ add_executable(busyloop busyloop.c)
 target_link_libraries(busyloop pico_stdlib)
 pico_add_extra_outputs(busyloop)
 
-pico_simple_hardware_target(sleep)
-pico_mirrored_target_link_libraries(hardware_sleep INTERFACE
-        hardware_clocks
-        hardware_rosc_extra
-        hardware_irq
-        pico_aon_timer
-        )
-target_include_directories(hardware_sleep INTERFACE
-        ${CMAKE_CURRENT_LIST_DIR}/include
-)
-
 add_executable(hello_sleep_alarm hello_sleep_alarm.c)
 target_link_libraries(hello_sleep_alarm pico_stdlib)
 pico_add_extra_outputs(hello_sleep_alarm)
+
+
+target_link_libraries(hello_sleep_alarm pico_stdlib hardware_sleep)
 

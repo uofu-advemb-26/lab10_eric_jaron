@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-#pragma GCCoptomize ("O0")
+#pragma GCC optimize ("O0")
 
 #include "pico/stdlib.h"
 
@@ -29,7 +29,7 @@ void pico_set_led(bool led_on) {
 int main() {
     while(1) {
     uint32_t k;
-    for (int i = 0; i++; i < 30) {
+    for (int i = 0; i < 30; i++) {
         uint32_t j = 0;
         j = ((~j >> i) + 1) * 27644437;
         k = j;
