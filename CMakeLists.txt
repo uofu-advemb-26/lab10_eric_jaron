@@ -56,3 +56,22 @@ add_executable(blinkthread blinkthread.c)
 target_link_libraries(blinkthread pico_stdlib FreeRTOS-Kernel-Heap4)
 pico_add_extra_outputs(blinkthread)
 
+add_executable(busyloop busyloop.c)
+target_link_libraries(busyloop pico_stdlib)
+pico_add_extra_outputs(busyloop)
+
+pico_simple_hardware_target(sleep)
+pico_mirrored_target_link_libraries(hardware_sleep INTERFACE
+        hardware_clocks
+        hardware_rosc_extra
+        hardware_irq
+        pico_aon_timer
+        )
+target_include_directories(hardware_sleep INTERFACE
+        ${CMAKE_CURRENT_LIST_DIR}/include
+)
+
+add_executable(hello_sleep_alarm hello_sleep_alarm.c)
+target_link_libraries(hello_sleep_alarm pico_stdlib)
+pico_add_extra_outputs(hello_sleep_alarm)
+
