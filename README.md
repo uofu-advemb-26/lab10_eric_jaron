@@ -22,7 +22,7 @@ Baseline: 0.8mA
 100KHz: 14.5mA
 1MHz: 14.7mA
 
-We would expect our current draw to increase as we increased the frequency, but we seem to have found the opposite. 
+We would expect our current draw to increase as we increased the frequency, but we seem to have found the opposite. This feels like either the processor potentially isn't being triggered at 1MHz because it is too fast.
 
 ## Sleep Demo
 
@@ -30,6 +30,8 @@ We would expect our current draw to increase as we increased the frequency, but 
 1.3mA
 
 The sleep code switched between the first and second measurement at roughly 10 second intervals. This lowers the overall current draw.
+
+
 
 ## Dormant Demo
 
