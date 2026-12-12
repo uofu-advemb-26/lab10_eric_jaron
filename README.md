@@ -1,25 +1,39 @@
 # Lab 10
 
-## Measurements
+## Sleep
 
-sleep\_ms: 19mA +- 1mA
+### sleep_ms Version
 
-blinktask: 21mA =_ 1mA
+19mA
 
-busyloop: 19.8mA +- .0x mA
+### Thread Version
 
-gpio\_interrupt:
-  1 kHz: 20.2mA 
- 10 kHz: 20.3mA 
-100 kHz:
-  1 MHz: 
+22mA
 
+## Busy
 
-sleep demo: 
-()
+20.8mA
 
-dormant demo: 
-(
-  unlike sleep, dormant turns off all clocks. 
-  It should have the lowest power draw
-)
+## GPIO Interrupt
+
+Baseline: 0.8mA
+1KHz: 25.9mA
+10KHz: 24.7mA
+100KHz: 14.5mA
+1MHz: 14.7mA
+
+We would expect our current draw to increase as we increased the frequency, but we seem to have found the opposite. 
+
+## Sleep Demo
+
+18mA
+1.3mA
+
+The sleep code switched between the first and second measurement at roughly 10 second intervals. This lowers the overall current draw.
+
+## Dormant Demo
+
+18mA
+0.8mA
+
+The dormant code drew 18mA for a few seconds, the ndropped to 0.8mA and stayed there. It presumably only changes once it is woken up. This drops the overall current draw considerably.
